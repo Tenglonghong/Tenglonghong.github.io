@@ -1,0 +1,73 @@
+---
+layout: academic
+title: Research
+description: "Tenglong Hong's research interests, working papers, and preprints in optimization and transportation."
+permalink: /research/
+redirect_from:
+  - /research.html
+---
+
+<main class="frame research-page" id="main">
+  <h1>Research</h1>
+
+  <section class="research-section" id="interests-title" aria-labelledby="interests-heading">
+    <p class="research-intro">I study optimization theory and machine learning, with a focus on developing and analyzing large-scale optimization algorithms for real-world decision problems. In transportation and logistics, I use game theory and discrete choice models to study travel behavior and develop algorithms that account for travelers’ choices when planning and operating citywide networks. My interests include transit operations, ridesharing, and vehicle routing. In <em>contextual optimization</em> and <em>decision-focused machine learning</em>, I study how to predict unknown inputs to optimization models from data, using the quality of the resulting decisions to guide the training of predictive models.</p>
+    <h2 class="interests-heading" id="interests-heading">Research Interests</h2>
+    <ul class="interests-list">
+      <li><strong>Large-scale optimization</strong> — Scalable first-order methods, bilevel optimization, and AI for optimization.</li>
+      <li><strong>Transportation and logistics</strong> — Travel behavior modeling and algorithms for network planning and operations.</li>
+      <li><strong>Data-driven decisions under uncertainty</strong> — Robust optimization, contextual optimization, and decision-focused machine learning.</li>
+    </ul>
+  </section>
+
+  <section class="research-section" aria-labelledby="ongoing-title">
+    <h2 id="ongoing-title">Ongoing Work</h2>
+    <p class="research-intro">My current research develops along several complementary directions.</p>
+
+    <div class="research-group">
+      <h3>Transportation and Logistics Systems</h3>
+      <ul class="papers">
+        <li id="transit-operation">
+          <div class="paper-info">
+            <h4 class="paper-title">Traveler Choice-Aware Transit Operation with Frequency–Fare Coordination</h4>
+            <p class="paper-authors">Tenglong Hong, J. Carlos Martínez Mori, Youngseo Kim</p>
+            <p class="paper-status">Manuscript in preparation · 2026</p>
+          </div>
+          <picture class="paper-figure">
+            <source media="(prefers-reduced-motion: reduce)" srcset="{{ '/assets/research/bart-operations.webp' | relative_url }}">
+            <img src="{{ '/assets/research/bart-operations-preview.gif' | relative_url }}" width="880" height="953" loading="lazy" decoding="async" alt="Modeled BART fares and service, including the Concord turnback and train frequency from Rockridge to MacArthur.">
+          </picture>
+        </li>
+        <li id="travel-demand">
+          <div class="paper-info">
+            <h4 class="paper-title"><a href="https://arxiv.org/abs/2610.35723">Learning Behavioral Parameters of Network Equilibrium Models from Aggregate Mobility Data</a></h4>
+            <p class="paper-authors">Tenglong Hong, Youngseo Kim</p>
+            <p class="paper-status">arXiv preprint · 2026</p>
+            <p class="paper-status">Funded by the University of California Institute of Transportation Studies (UC ITS).</p>
+          </div>
+          <picture class="paper-figure">
+            <source media="(prefers-reduced-motion: reduce)" srcset="{{ '/assets/research/travel-demand.webp' | relative_url }}">
+            <img src="{{ '/assets/research/travel-demand-preview.gif' | relative_url }}" width="880" height="1135" loading="lazy" decoding="async" alt="Maps of workplace arrivals and a chart comparing commute distances.">
+          </picture>
+        </li>
+      </ul>
+    </div>
+
+    <div class="research-group">
+      <h3>Decision-Focused Learning and Scalable Optimization Algorithms</h3>
+      <ul class="papers">
+        <li id="bmfo">
+          <div class="paper-info">
+            <h4 class="paper-title"><a href="https://arxiv.org/abs/2605.11476">A Barrier-Metric First-Order Method for Linearly Constrained Bilevel Optimization</a></h4>
+            <p class="paper-authors">Tenglong Hong, Paul Grigas</p>
+            <p class="paper-status">arXiv preprint · 2026</p>
+          </div>
+          <picture class="paper-figure">
+            <source media="(prefers-reduced-motion: reduce)" srcset="{{ '/assets/research/bmfo-trajectory.webp' | relative_url }}">
+            <img src="{{ '/assets/research/bmfo-trajectory-preview.gif' | relative_url }}" width="880" height="772" loading="lazy" decoding="async" alt="Dikin and L₂ trajectories with charts of the upper-level objective and Dikin distance to center.">
+          </picture>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
