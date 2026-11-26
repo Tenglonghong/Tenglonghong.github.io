@@ -1,9 +1,11 @@
 :root {
-  --background: #fbfcfd;
-  --ink: #172535;
+  --background: #fff;
+  --ucla-blue: #2774ae;
+  --ucla-gold: #ffd100;
+  --ink: #003b5c;
   --body: #283746;
   --muted: #526474;
-  --link: #195d80;
+  --link: #005587;
   --line: #dbe3e9;
   --serif: Georgia, "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -71,8 +73,7 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--background);
-  border-bottom: 1px solid var(--line);
+  background: var(--ucla-blue);
 }
 
 .site-header-inner {
@@ -84,7 +85,12 @@ a:focus-visible {
 }
 
 .site-header a {
+  color: #fff;
   text-decoration: none;
+}
+
+.site-header a:focus-visible {
+  outline-color: var(--ucla-gold);
 }
 
 .site-header a:hover {
@@ -92,7 +98,6 @@ a:focus-visible {
 }
 
 .wordmark {
-  color: var(--ink);
   font: 1.15rem / 1.2 var(--serif);
 }
 
@@ -103,13 +108,11 @@ a:focus-visible {
   font-size: 0.92rem;
 }
 
-.site-header nav a {
-  color: var(--body);
-}
-
 .site-header nav a[aria-current="page"] {
-  color: var(--link);
   text-decoration: underline;
+  text-decoration-color: var(--ucla-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
 }
 
 .about,
@@ -143,7 +146,7 @@ h1 {
 }
 
 .identity h1 {
-  color: #111;
+  color: var(--ink);
   font-family: var(--sans);
   font-weight: 750;
   letter-spacing: -0.025em;
@@ -155,12 +158,35 @@ h1 {
 }
 
 .affiliation {
-  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: clamp(1.4rem, 6.4vw, 1.875rem);
+}
+
+.affiliation img {
+  display: block;
+  height: auto;
+}
+
+.lab-logo {
+  width: 8em;
+  /* Align the visible mark with the heading despite the logo's transparent inset. */
+  margin-left: -0.51em;
+}
+
+.ucla-logo {
+  box-sizing: content-box;
+  width: 2.25em;
+  border-left: 1px solid var(--line);
+  padding-left: 0.45em;
+  /* Align with the HUMAN Lab lettering above its two-line tagline. */
+  transform: translateY(-0.3em);
 }
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(10rem, 13.25rem) minmax(0, 1fr);
+  grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr);
   align-items: start;
   gap: 2.65rem;
 }
@@ -184,13 +210,56 @@ h1 {
 .profile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.65rem;
-  margin-top: 0.9rem;
-  font-size: 0.875rem;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.65rem;
 }
 
 .profile-links a {
-  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--ucla-blue);
+  text-decoration: none;
+}
+
+.profile-links a:hover {
+  color: var(--ink);
+}
+
+/* Bundled Font Awesome and Academicons glyphs for the three contact links. */
+@font-face {
+  font-family: "Contact Solid";
+  src: url("../webfonts/fa-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Contact Scholar";
+  src: url("../fonts/academicons.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Contact Brands";
+  src: url("../webfonts/fa-brands-400.woff2") format("woff2");
+}
+
+.contact-icon {
+  font-size: 1.9rem;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.icon-email {
+  font-family: "Contact Solid";
+}
+
+.icon-scholar {
+  font-family: "Contact Scholar";
+}
+
+.icon-linkedin {
+  font-family: "Contact Brands";
 }
 
 .bio {
@@ -301,6 +370,13 @@ h3 {
   font-size: 0.875rem;
 }
 
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
 @media (max-width: 42rem) {
   .frame {
     width: calc(100% - 2.5rem);
@@ -312,15 +388,7 @@ h3 {
   }
 
   .profile {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    align-items: center;
-    gap: 1.2rem;
-  }
-
-  .profile-links {
-    flex-direction: column;
-    margin-top: 0;
+    width: min(100%, 11rem);
   }
 
   .about,

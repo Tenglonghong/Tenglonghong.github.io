@@ -24,7 +24,10 @@
   {{ content }}
 
   <footer class="site-footer">
-    <div class="frame">© {{ site.time | date: '%Y' }} {{ site.name }}</div>
+    <div class="frame footer-inner">
+      <span>© {{ site.time | date: '%Y' }} {{ site.name }}</span>
+      <span>Built with <a href="https://jekyllrb.com/">Jekyll</a> and <a href="https://academicpages.github.io/">AcademicPages</a>.</span>
+    </div>
   </footer>
 </body>
 </html>
